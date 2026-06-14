@@ -1,0 +1,76 @@
+@model SeuProjeto.Models.Aluno
+
+@{
+    ViewData["Title"] = "Cadastro de Aluno";
+}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; padding: 50px 20px; min-height: 100vh; }
+        .container { background: #fff; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); padding: 36px; width: 100%; max-width: 500px; height: fit-content; }
+        h1 { font-size: 1.4rem; color: #1a1a2e; margin-bottom: 6px; }
+        .subtitulo { font-size: 0.85rem; color: #888; margin-bottom: 28px; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 0.85rem; font-weight: bold; color: #555; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
+        input:focus { outline: none; border-color: #4a90e2; }
+        .field-validation-error { color: #c0392b; font-size: 0.8rem; margin-top: 4px; display: block; }
+        input.input-validation-error { border-color: #e74c3c; background-color: #fff8f8; }
+        .validation-summary-errors { background-color: #fdecea; border: 1px solid #e74c3c; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.85rem; color: #c0392b; }
+        button[type="submit"] { width: 100%; padding: 12px; background-color: #4a90e2; color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; margin-top: 8px; }
+        button[type="submit"]:hover { background-color: #357abd; }
+        .alerta-sucesso { background-color: #eafaf1; border: 1px solid #2ecc71; border-radius: 6px; padding: 12px 16px; color: #27ae60; font-size: 0.9rem; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cadastro de Aluno</h1>
+        <p class="subtitulo">Preencha os dados abaixo para realizar o cadastro.</p>
+
+        @if (TempData["Sucesso"] != null)
+        {
+            <div class="alerta-sucesso">@TempData["Sucesso"]</div>
+        }
+
+        <div asp-validation-summary="ModelOnly"></div>
+
+        <form asp-action="Cadastrar" asp-controller="Aluno" method="post">
+            <div class="form-group">
+                <label asp-for="Nome"></label>
+                <input asp-for="Nome" placeholder="Ex: Maria da Silva" />
+                <span asp-validation-for="Nome"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" placeholder="Ex: maria@email.com" />
+                <span asp-validation-for="Email"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RA"></label>
+                <input asp-for="RA" placeholder="Ex: 12345" />
+                <span asp-validation-for="RA"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Curso"></label>
+                <input asp-for="Curso" placeholder="Ex: Análise e Desenvolvimento de Sistemas" />
+                <span asp-validation-for="Curso"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DataNascimento"></label>
+                <input asp-for="DataNascimento" type="date" />
+                <span asp-validation-for="DataNascimento"></span>
+            </div>
+            <button type="submit">Cadastrar Aluno</button>
+        </form>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>
